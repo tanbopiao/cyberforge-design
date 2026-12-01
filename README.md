@@ -12,10 +12,53 @@ CyberForge（工厂与机器人 3D 仿真）的出题评分链路设计资料：
 
 在线查看：<https://www.huodouai.com/cyberforge/>
 
+## 任务包守卫（cf_task_guard）
+
+把设计稿里的 CF-Task v0.1 任务包规范长成可执行校验器（纯标准库）：
+
+- **结构校验** `validate_task`：task_id 格式、工位/题型枚举、资产编号 CF-001~052、
+  pose 三元组、accept 条件、评分三权重之和为 1.0 等逐字段核验。
+- **陷阱题闸** `trap_check`：task_id 带 `TRAP` 的题，accept 必须写明「如实报告失败/不可达」
+  条款——陷阱题正解是报失败，不写这条就不许上架。
+- **幽灵验收探针** `ghost_check`：任务包引用的资产编号必须全部在车间资产清单内，
+  防止制作侧无意引用坏编号（设计稿 3.4 的题面探针是另一回事）。
+- **三账互证** `reconcile`：批量任务包对账，重复 task_id、结构不合格、越册引用一票报出。
+- **封印现形** `seal` / `verify`：HMAC-SHA256 封印任务包数组，改动任何字段即 `TamperError`。
+
+## 道统语义 | 工程语义
+
+| 道统语义 | 工程语义 |
+| --- | --- |
+| 守卫闸门 | `validate_task` 结构校验 |
+| 陷阱题正解闸 | `trap_check` 失败条款强制 |
+| 幽灵验收探针 | `ghost_check` 越册引用现形 |
+| 三账互证 | `reconcile` 批量对账 |
+| 封印现形 | `seal`/`verify` + `TamperError` |
+| 只读巡检 | `audit_file` 只读审计 |
+
+## 快速开始
+
+```bash
+python3 cyberforge_cli.py self     # 6 项自检断言
+python3 cyberforge_cli.py demo     # 内置示例演示
+python3 -m unittest discover -v    # 21 项单元测试
+python3 cyberforge_cli.py audit tasks.json --key K   # 审计任务包文件
+```
+
+## 六件套清单
+
+- 核心模块：`cf_task_guard.py`（纯标准库，异常家族 + TamperError + 封印现形）
+- 单元测试：`test_cf_task_guard.py`（21 测）
+- 命令行入口：`cyberforge_cli.py`（self 6 断言 + demo + audit）
+- 示例：`examples/demo.py`
+- 回归记录：`tests/regression.md`
+- 映射表：本 README「道统语义 | 工程语义」
+
 ## 协议
 
 文档以 CC BY-NC-SA 4.0 协议共享，转载请注明出处。
 
 ## Usage
 
-纯静态页面，无需安装——用浏览器直接打开 `CyberForge价值评估.html` 即可。
+纯静态页面，无需安装——用浏览器直接打开 `CyberForge价值评估.html` 即可；
+任务包守卫只需 Python 3 标准库，无需安装依赖。
