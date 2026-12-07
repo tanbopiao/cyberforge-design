@@ -62,3 +62,10 @@ python3 cyberforge_cli.py audit tasks.json --key K   # 审计任务包文件
 
 纯静态页面，无需安装——用浏览器直接打开 `CyberForge价值评估.html` 即可；
 任务包守卫只需 Python 3 标准库，无需安装依赖。
+
+<!-- PORTAL:START (auto portal links, do not remove) -->
+
+---
+
+<p align="center">🧩 <a href="https://www.modelscope.cn/profile/zongyuanroot">魔搭 · ModelScope 作品页</a></p>
+<!-- PORTAL:END -->
