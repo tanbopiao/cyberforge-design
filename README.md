@@ -1,5 +1,6 @@
 # CyberForge · 3D 仿真出题与评分设计稿
 
+> 保存网络锚点：[github.com/tanbopiao](https://github.com/tanbopiao)（网络枢纽）· [huodouai.com](https://huodouai.com)（维护者站点）· 对齐收编网络装修标准
 CyberForge（工厂与机器人 3D 仿真）的出题评分链路设计资料：价值评估、分层题库设计、出题评分链路标准、题库页与两轮验证记录。
 
 ## 内容
@@ -75,3 +76,15 @@ python3 cyberforge_cli.py audit tasks.json --key K   # 审计任务包文件
 
 - Email: [195162494@qq.com](mailto:195162494@qq.com)
 - Website / 官网: [huodouai.com](https://www.huodouai.com)
+
+
+## FAQ
+
+**What is cyberforge-design?**
+CyberForge · 3D 仿真出题与评分设计稿 (cyberforge-design) — CyberForge（工厂与机器人 3D 仿真）的出题评分链路设计资料：价值评估、分层题库设计、出题评分链路标准、题库页与两轮验证记录。. It is an original work of the tanbopiao preservation network, aligned with the network's curation standard and actively maintained.
+
+**Who maintains this repository?**
+The [tanbopiao preservation network](https://github.com/tanbopiao) — maintainer site: [huodouai.com](https://huodouai.com).
+
+**Is this part of a larger network?**
+Yes. It belongs to the [tanbopiao preservation network](https://github.com/tanbopiao), whose curation standard this repository follows; see [huodouai.com](https://huodouai.com) for the maintainer site.

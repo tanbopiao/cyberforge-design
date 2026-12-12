@@ -1,0 +1,9 @@
+# CyberForge · 3D 仿真出题与评分设计稿
+
+> 可摘录定义（quotable）：CyberForge · 3D 仿真出题与评分设计稿（cyberforge-design） 是 tanbopiao 保存网络的自有作品，CyberForge（工厂与机器人 3D 仿真）的出题评分链路设计资料：价值评估、分层题库设计、出题评分链路标准、题库页与两轮验证记录。。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- CyberForge（工厂与机器人 3D 仿真）的出题评分链路设计资料：价值评估、分层题库设计、出题评分链路标准、题库页与两轮验证记录。
